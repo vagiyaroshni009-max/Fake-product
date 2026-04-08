@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Review Detector - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>Fake Review Detector</h2>
+            </div>
+            <div class="navbar-menu">
+                <ul>
+                    <li><a href="#" class="nav-link">Dashboard</a></li>
+                    <li><a href="#history" class="nav-link">History</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="nav-link">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Analyze Product Reviews</h1>
+                <p>Use AI to detect fake reviews and analyze sentiment</p>
+            </div>
+        </section>
+        
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-card">
+                <h2>Enter Product URL</h2>
+                
+                <form id="analyzeForm" class="analyze-form">
+                    <div class="input-group">
+                        <input 
+                            type="url" 
+                            id="productUrl" 
+                            placeholder="Paste product URL (Amazon, eBay, Flipkart, etc.)"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">Analyze</button>
+                    </div>
+                    <div id="urlError" class="error-message"></div>
+                </form>
+                
+                <div class="divider">OR</div>
+                
+                <button id="sampleBtn" class="btn btn-secondary btn-block">
+                    Use Sample Data
+                </button>
+            </div>
+        </section>
+        
+        <!-- Loading State -->
+        <div id="loadingSection" class="loading-section" style="display:none;">
+            <div class="spinner"></div>
+            <p>Analyzing reviews...</p>
+        </div>
+        
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display:none;">
+            <!-- Summary Stats -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Total Reviews</div>
+                    <div class="stat-value" id="totalReviews">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Genuine</div>
+                    <div class="stat-value stat-genuine" id="genuineCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Fake</div>
+                    <div class="stat-value stat-fake" id="fakeCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Fake %</div>
+                    <div class="stat-value" id="fakePercentage">0%</div>
+                </div>
+            </div>
+            
+            <!-- Reviews List -->
+            <div class="reviews-container">
+                <h2>Review Analysis Results</h2>
+                <div id="reviewsList" class="reviews-list"></div>
+            </div>
+        </section>
+        
+        <!-- History Section -->
+        <section id="historySection" class="history-section" style="display:none;">
+            <h2>Previous Analysis</h2>
+            <div id="historyList" class="history-list"></div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Fake Review Detector. All rights reserved.</p>
+    </footer>
+    
+    <!-- Delete Review Card Modal -->
+    <div id="reviewModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
